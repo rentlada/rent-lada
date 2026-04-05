@@ -1,0 +1,14 @@
+{
+  "name": "lada-rental",
+  "version": "1.0.0",
+  "description": "Car rental landing site for LADA with admin panel and static Node.js server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "author": "ЛАДА Аренда",
+  "license": "MIT"
+}

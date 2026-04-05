@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛАДА - Аренда машин тараз</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="../IMAGES/логотип лада.png" alt="ЛАДА Логотип" class="logo-img">
+                    <span class="logo-text">ЛАДА Аренда</span>
+                </div>
+                <nav class="nav">
+                    <a href="#cars" class="nav-link">Автомобили</a>
+                    <a href="#contacts" class="nav-link">Контакты</a>
+                    <a href="admin.html" class="nav-link admin-link">Админ-панель</a>
+                </nav>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#cars" class="mobile-link">Автомобили</a>
+        <a href="#contacts" class="mobile-link">Контакты</a>
+        <a href="admin.html" class="mobile-link">Админ-панель</a>
+    </nav>
+
+    <!-- Баннер -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Аренда автомобилей ЛАДА</h1>
+            <p>Надежные, доступные и комфортные автомобили для вашего путешествия</p>
+            <button class="btn btn-primary hero-btn" onclick="document.getElementById('cars').scrollIntoView({behavior: 'smooth'})">Выбрать авто</button>
+        </div>
+    </section>
+
+    <!-- Список автомобилей -->
+    <section id="cars" class="cars">
+        <div class="container">
+            <h2>Доступные автомобили</h2>
+            
+            <!-- Фильтры -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filterGears">Коробка передач:</label>
+                    <select id="filterGears">
+                        <option value="">Все</option>
+                        <option value="Механика">Механика</option>
+                        <option value="Автомат">Автомат</option>
+                        <option value="Вариатор">Вариатор</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterEngineType">Тип двигателя:</label>
+                    <select id="filterEngineType">
+                        <option value="">Все</option>
+                        <option value="Бензин">Бензин</option>
+                        <option value="Дизель">Дизель</option>
+                        <option value="Газ">Газ</option>
+                        <option value="Электро">Электро</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterPrice">Макс. цена (₸/сутки):</label>
+                    <input type="number" id="filterPrice" placeholder="Введите цену">
+                </div>
+                <div class="filter-group">
+                    <label for="filterStatus">Статус:</label>
+                    <select id="filterStatus">
+                        <option value="">Все</option>
+                        <option value="свободен">Свободен</option>
+                        <option value="занят">Занят</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" id="applyFilters">Применить фильтры</button>
+                <button class="btn btn-outline" id="resetFilters">Сбросить</button>
+            </div>
+            
+            <div class="cars-grid" id="carsGrid">
+                <!-- Здесь будут загружены автомобили -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для бронирования -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content booking-modal">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Бронирование автомобиля</h2>
+            <div class="modal-body">
+                <div class="car-details">
+                    <img id="carImage" src="" alt="Автомобиль" class="modal-car-image">
+                    <div class="details-info">
+                        <h3 id="carName"></h3>
+                        <p><strong>Модель:</strong> <span id="carModel"></span></p>
+                        <p><strong>Год выпуска:</strong> <span id="carYear"></span></p>
+                        <p><strong>Тип коробки:</strong> <span id="carGears"></span></p>
+                        <p><strong>Тип двигателя:</strong> <span id="carEngineType"></span></p>
+                        <p><strong>Объём двигателя:</strong> <span id="carEngineVolume"></span></p>
+                        <p><strong>Шины:</strong> <span id="carTires"></span></p>
+                        <p><strong>Цена:</strong> <span id="carPrice"></span> ₸/сутки</p>
+                    </div>
+                </div>
+
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Ваше имя:</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Телефон:</label>
+                            <input type="tel" id="customerPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Дата начала аренды:</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">Дата окончания аренды:</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="additionalInfo">Дополнительная информация:</label>
+                        <textarea id="additionalInfo" rows="3" placeholder="Укажите дополнительные пожелания или требования"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-wide">Отправить заявку</button>
+                </form>
+
+                <div class="booking-actions" id="bookingActions" style="display: none;">
+                    <p>Или свяжитесь с нами напрямую:</p>
+                    <a id="modalPhoneLink" class="btn btn-primary btn-wide" href="tel:+77774318406">Позвонить</a>
+                    <a id="modalWhatsappLink" class="btn btn-secondary btn-wide" href="https://wa.me/77774318406" target="_blank" rel="noreferrer">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <h3>📞 Телефон</h3>
+                    <a id="phoneLink" href="tel:+77774318406">+7 777 431 8406</a>
+                </div>
+                <div class="contact-card">
+                    <h3>💬 WhatsApp</h3>
+                    <a id="whatsappLink" href="https://wa.me/77774318406" target="_blank" rel="noreferrer">Написать в WhatsApp</a>
+                </div>
+                <div class="contact-card">
+                    <h3>📍 Адрес</h3>
+                    <p>г. Тараз, ул. Самал 31</p>
+                </div>
+                <div class="contact-card">
+                    <h3>⏰ Режим работы</h3>
+                    <p>Пн-Пт: 09:00-22:00<br>Сб-Вс: 10:00-22:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="requirements-banner">
+        <div class="container">
+            <p class="requirements-banner-title">Условия аренды</p>
+            <p class="requirements-banner-text">Возраст от 24 лет · Стаж от 3 лет · Залог, паспорт и водительские права</p>
+            <p class="requirements-banner-subtext">8000 ₸ в день (оплата до 20:00) · 1 выходной в неделю · Ремонт за наш счёт · Расходники с вас (доливка масла, антифриза, лампочки) · За город выезжать нельзя</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ЛАДА Аренда. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
